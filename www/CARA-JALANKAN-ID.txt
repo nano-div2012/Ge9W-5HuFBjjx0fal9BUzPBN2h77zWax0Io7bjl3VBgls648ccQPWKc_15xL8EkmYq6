@@ -1,0 +1,42 @@
+CARA MENJALANKAN (V8.11) — SATU SERVER, SEMUA PERANGKAT
+=======================================================
+SEMUA PENGATURAN ADA DI SATU FILE:  config.js
+
+1) ISI config.js  (buka dengan Notepad / editor / File Manager Pterodactyl)
+   DOMAIN, PTLA, PTLC            = data panel Pterodactyl
+   PTERO_NEST_ID / EGG_ID / LOCATION_ID / EMAIL_DOMAIN = sesuai panelmu
+   OWNER_USERNAME / OWNER_PASSWORD = akun Owner awal (GANTI password)
+   DEV_PIN                       = PIN Developer (GANTI)
+   YT_API_KEY                    = kunci pencarian lagu penuh (opsional)
+   Nilai yang masih berawalan ISI / GANTI dianggap belum diisi.
+   Setelah mengubah config.js, RESTART server.
+   config.js tidak pernah dikirim ke pengguna, jadi PTLA/PTLC aman.
+   (Pengaturan lewat menu di aplikasi sudah dinonaktifkan; hanya lewat config.js.)
+
+2) JALANKAN
+   Pterodactyl : egg Node.js, startup file = server.js, upload & Unarchive ZIP ini.
+                 Port otomatis dari tab Network (jangan isi PORT).
+   Termux      : pkg install nodejs unzip -y ; unzip ZIP -d azka ; cd azka ; sh start.sh
+   Windows     : instal Node.js, klik dua kali start.bat
+   VPS/Linux   : sh start.sh      (agar jalan terus: pm2 start server.js --name azka)
+
+3) CEK  :  buka  alamat-server/api/health  ->  "ready": true artinya panel tersambung.
+
+4) DOWNLOAD & BAGIKAN APLIKASI
+   Di Beranda ada kartu "⬇ Download Aplikasi". File AzkaCpanel.html yang terunduh SUDAH
+   berisi alamat server, jadi setelah dibuka langsung tersambung ke backend (tanpa
+   pengaturan). Kirim file itu ke perangkat lain, atau jadikan APK lewat pembuat APK.
+   Alamat yang tertanam diambil dari alamat yang dipakai saat menekan Unduh.
+   Ingin alamat tetap (misal domain HTTPS)? Isi PUBLIC_URL di config.js.
+
+5) VIDEO SETELAH LOGIN
+   Diputar dari  media/login.mp4  (8 detik pertama dari video asli, dengan suara). Tombol "Lewati" ada di pojok.
+   Jangan hapus folder media/.
+
+6) RAM PERMANEN
+   Create Panel -> "Jenis RAM": RAM Permanen (tanpa expired) atau RAM Berdurasi (7/30/90 hari).
+
+CATATAN
+- Semua akun ada di folder data/ . Jangan dihapus; backup data/db.json.
+- Pakai HTTPS (domain) agar password tidak terkirim terbuka dan APK tidak memblokir.
+- Pencarian lagu penuh: YouTube Data API v3 -> console.cloud.google.com -> Enable -> API key -> isi YT_API_KEY.

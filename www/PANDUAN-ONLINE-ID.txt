@@ -1,0 +1,1 @@
+Lihat CARA-JALANKAN-ID.txt (semua pengaturan di config.js).

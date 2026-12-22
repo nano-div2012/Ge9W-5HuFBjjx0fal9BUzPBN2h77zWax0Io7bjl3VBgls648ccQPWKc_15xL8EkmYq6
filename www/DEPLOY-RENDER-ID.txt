@@ -1,0 +1,44 @@
+DEPLOY ONLINE — RENDER (V8.12)
+==============================
+
+ZIP ini sudah memiliki render.yaml dan Dockerfile untuk deploy sebagai Web Service.
+
+PENTING:
+- Render Persistent Disk memerlukan paket berbayar. Disk dipasang di /var/data agar
+  akun dan data db.json tidak hilang saat deploy/restart.
+- Jangan hapus render.yaml atau Dockerfile.
+- Jangan upload config.js berisi token/password ke repository publik.
+
+LANGKAH:
+1. Ekstrak ZIP ini.
+2. Upload seluruh isi folder ke repository GitHub (bukan file ZIP-nya).
+3. Buka https://render.com dan login.
+4. Pilih New + -> Blueprint, lalu hubungkan repository GitHub tadi.
+5. Render membaca render.yaml. Saat diminta, isi:
+   OWNER_PASSWORD = password Owner yang kuat
+   DEV_PIN = PIN Developer rahasia
+   DOMAIN = URL panel Pterodactyl, contoh https://panel.domainmu.com
+   PTLA = Application API key (ptla_...)
+   PTLC = Client API key (ptlc_...) bila memang dipakai sebagai konfigurasi pusat
+   PTERO_EMAIL_DOMAIN = domain email yang valid
+6. Periksa PTERO_NEST_ID, PTERO_EGG_ID, PTERO_LOCATION_ID. Nilai awal 5, 15, 1
+   hanya contoh dari konfigurasi ZIP; sesuaikan dengan panel Pterodactyl milikmu.
+7. Deploy. Tunggu status Live.
+8. Buka https://NAMA-SERVICE.onrender.com/api/health.
+   "ready": true menandakan konfigurasi Pterodactyl lolos pemeriksaan.
+   "ready": false berarti periksa missing dan konfigurasi panel.
+9. Buka URL service untuk aplikasi. Semua perangkat harus memakai URL backend yang sama.
+
+PENTING KEAMANAN:
+- PTLA, PTLC, OWNER_PASSWORD, dan DEV_PIN hanya dimasukkan ke Environment Variables
+  privat di Render. Jangan ditaruh di GitHub, APK, screenshot, atau chat.
+- Jika token pernah terlanjur dipublikasikan, cabut/revoke dan buat token baru.
+- Simpan backup /var/data/db.json secara berkala.
+- Paket hosting harus mendukung Docker dan Persistent Disk. Hosting gratis tanpa disk
+  persisten dapat menghapus data saat instance diganti/redeploy.
+- Video membutuhkan file media/login.mp4; jangan hapus folder media.
+- APK/HTML unduhan harus diarahkan ke URL HTTPS service ini.
+
+CATATAN:
+Deployment tidak otomatis membuat konfigurasi Nest/Egg cocok dengan server Pterodactyl.
+Cek ID, allocation, image, startup, dan environment sesuai Egg yang dipakai.
